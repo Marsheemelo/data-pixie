@@ -9,8 +9,8 @@ scripts/mory/
 ├── mory_frames.tres      # SpriteFrames com as 14 animações
 ├── demo/mory_demo.tscn   # cena de teste (chão + câmera) — rode com F6
 └── sprites/
-    ├── mory_atlas.png    # atlas único (1 animação por linha, frames 96x80)
-    └── strips/           # uma tira PNG por animação (opcional, p/ editar)
+	├── mory_atlas.png    # atlas único (1 animação por linha, frames 96x80)
+	└── strips/           # uma tira PNG por animação (opcional, p/ editar)
 ```
 
 ## Animações (nome → frames @ fps)

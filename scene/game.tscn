@@ -1,19 +1,85 @@
 [gd_scene format=3 uid="uid://n6y0d1ydf3wf"]
 
 [ext_resource type="PackedScene" uid="uid://bxndf34n7q864" path="res://entities/player.tscn" id="1_5kiuu"]
+[ext_resource type="Texture2D" uid="uid://irxnrhqgic3m" path="res://icon.svg" id="1_dbls1"]
+[ext_resource type="Script" uid="uid://dbwpib4pn4nc7" path="res://scene/game.gd" id="1_p1ry8"]
+[ext_resource type="Texture2D" uid="uid://cfg56yftj0qfo" path="res://sprites/ItemPlaceholder.png" id="3_33cqm"]
+[ext_resource type="Script" uid="uid://biah3wie13iyi" path="res://scene/item.gd" id="3_xwcet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6adf"]
-size = Vector2(443.5, 16)
+size = Vector2(385, 16)
 
-[node name="Game" type="Node2D" unique_id=764725559]
+[sub_resource type="CircleShape2D" id="CircleShape2D_h4t55"]
+radius = 15.0
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=39053991]
-position = Vector2(214, 258)
+[node name="main" type="Node" unique_id=300930797]
+script = ExtResource("1_p1ry8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=783603844]
-position = Vector2(-66.75, -71)
+[node name="Cenario" type="Node2D" parent="." unique_id=2014907252]
+
+[node name="player" parent="Cenario" unique_id=273996025 instance=ExtResource("1_5kiuu")]
+position = Vector2(45, 40)
+slide_on_ceiling = false
+
+[node name="Teste de colisão" type="StaticBody2D" parent="Cenario" unique_id=39053991]
+position = Vector2(41, 145)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Teste de colisão" unique_id=783603844]
 shape = SubResource("RectangleShape2D_c6adf")
 debug_color = Color(1.4439225e-06, 0.6336965, 0.441112, 0.41960785)
+metadata/_edit_lock_ = true
 
-[node name="player" parent="." unique_id=273996025 instance=ExtResource("1_5kiuu")]
-position = Vector2(45, 40)
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Teste de colisão" unique_id=2125411644]
+scale = Vector2(3, 0.13)
+texture = ExtResource("1_dbls1")
+metadata/_edit_lock_ = true
+
+[node name="Item" type="Area2D" parent="Cenario" unique_id=1735546729]
+position = Vector2(123, 95)
+script = ExtResource("3_xwcet")
+
+[node name="PlaceholderDoItem" type="Sprite2D" parent="Cenario/Item" unique_id=630221324]
+scale = Vector2(0.15625, 0.1484375)
+texture = ExtResource("3_33cqm")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Item" unique_id=1961739095]
+shape = SubResource("CircleShape2D_h4t55")
+metadata/_edit_lock_ = true
+
+[node name="Item2" type="Area2D" parent="Cenario" unique_id=246165287]
+position = Vector2(119, -33)
+script = ExtResource("3_xwcet")
+
+[node name="PlaceholderDoItem" type="Sprite2D" parent="Cenario/Item2" unique_id=329602983]
+scale = Vector2(0.15625, 0.1484375)
+texture = ExtResource("3_33cqm")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Item2" unique_id=1258484865]
+shape = SubResource("CircleShape2D_h4t55")
+metadata/_edit_lock_ = true
+
+[node name="Item3" type="Area2D" parent="Cenario" unique_id=471931176]
+position = Vector2(-58, -41)
+script = ExtResource("3_xwcet")
+
+[node name="PlaceholderDoItem" type="Sprite2D" parent="Cenario/Item3" unique_id=92557179]
+scale = Vector2(0.15625, 0.1484375)
+texture = ExtResource("3_33cqm")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Item3" unique_id=479725137]
+shape = SubResource("CircleShape2D_h4t55")
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1488772564]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1003355352]
+offset_right = 54.0
+offset_bottom = 23.0
+text = "RAM: 0"
+
+[connection signal="body_entered" from="Cenario/Item" to="Cenario/Item" method="_ColidindoCom"]
+[connection signal="body_entered" from="Cenario/Item2" to="Cenario/Item2" method="_ColidindoCom"]
+[connection signal="body_entered" from="Cenario/Item3" to="Cenario/Item3" method="_ColidindoCom"]
