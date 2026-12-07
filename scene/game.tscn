@@ -2,18 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://bxndf34n7q864" path="res://entities/player.tscn" id="1_5kiuu"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecotv"]
-size = Vector2(1207, 133)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6adf"]
+size = Vector2(443.5, 16)
 
 [node name="Game" type="Node2D" unique_id=764725559]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=39053991]
 position = Vector2(214, 258)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1825574710]
-position = Vector2(251, -107)
-shape = SubResource("RectangleShape2D_ecotv")
-debug_color = Color(5.2943824e-07, 0.6402546, 0.35732174, 0.41960785)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=783603844]
+position = Vector2(-66.75, -71)
+shape = SubResource("RectangleShape2D_c6adf")
+debug_color = Color(1.4439225e-06, 0.6336965, 0.441112, 0.41960785)
 
 [node name="player" parent="." unique_id=273996025 instance=ExtResource("1_5kiuu")]
-position = Vector2(-5, -10)
+position = Vector2(45, 40)
