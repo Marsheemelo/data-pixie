@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scripts/mory/mory.tscn" id="1"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(1600, 40)
+
+[node name="MoryDemo" type="Node2D"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(400, 420)
+
+[node name="Shape" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("1")
+
+[node name="Visual" type="ColorRect" parent="Floor"]
+offset_left = -800.0
+offset_top = -20.0
+offset_right = 800.0
+offset_bottom = 20.0
+color = Color(0.18, 0.18, 0.24, 1)
+
+[node name="Mory" parent="." instance=ExtResource("1")]
+position = Vector2(300, 400)
+
+[node name="Camera2D" type="Camera2D" parent="Mory"]
+position = Vector2(0, -40)
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
