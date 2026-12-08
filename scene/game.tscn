@@ -80,6 +80,16 @@ offset_right = 54.0
 offset_bottom = 23.0
 text = "RAM: 0"
 
+[node name="barraTempo" type="ProgressBar" parent="CanvasLayer" unique_id=1665031940]
+offset_left = 15.0
+offset_top = 30.0
+offset_right = 135.0
+offset_bottom = 50.0
+value = 100.0
+show_percentage = false
+
+[node name="TimerTask" type="Timer" parent="." unique_id=914042452]
+
 [connection signal="body_entered" from="Cenario/Item" to="Cenario/Item" method="_ColidindoCom"]
 [connection signal="body_entered" from="Cenario/Item2" to="Cenario/Item2" method="_ColidindoCom"]
 [connection signal="body_entered" from="Cenario/Item3" to="Cenario/Item3" method="_ColidindoCom"]
