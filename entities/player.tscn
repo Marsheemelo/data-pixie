@@ -6,9 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://deqbw2hu7qpnl" path="res://sprites/mory_godot/scripts/mory/sprites/strips/mory_jump_start.png" id="3_qly61"]
 [ext_resource type="Texture2D" uid="uid://th1fqwisro1i" path="res://sprites/mory_godot/scripts/mory/sprites/strips/mory_jump_rise.png" id="4_qsoyl"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vk8ij"]
-radius = 11.0
-height = 36.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
+size = Vector2(25, 31)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e4p34"]
 atlas = ExtResource("2_b0kkn")
@@ -144,11 +143,12 @@ animations = [{
 script = ExtResource("1_merdl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1445444795]
-position = Vector2(0, -1)
-shape = SubResource("CapsuleShape2D_vk8ij")
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_8w0r3")
 metadata/_edit_lock_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1746522922]
+visibility_layer = 512
 position = Vector2(0, -20)
 sprite_frames = SubResource("SpriteFrames_vk8ij")
 animation = &"jump"
@@ -158,5 +158,16 @@ metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1440735580]
 zoom = Vector2(2.5, 2.5)
+limit_left = -251
+limit_top = -135
+limit_right = 253
+limit_bottom = 138
 position_smoothing_enabled = true
+metadata/_edit_lock_ = true
+
+[node name="AreaDeDetecção" type="Area2D" parent="." unique_id=325142714]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="AreaDeDetecção" unique_id=261298768]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_8w0r3")
 metadata/_edit_lock_ = true

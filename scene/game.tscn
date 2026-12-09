@@ -1,85 +1,208 @@
 [gd_scene format=3 uid="uid://n6y0d1ydf3wf"]
 
 [ext_resource type="PackedScene" uid="uid://bxndf34n7q864" path="res://entities/player.tscn" id="1_5kiuu"]
-[ext_resource type="Texture2D" uid="uid://irxnrhqgic3m" path="res://icon.svg" id="1_dbls1"]
 [ext_resource type="Script" uid="uid://dbwpib4pn4nc7" path="res://scene/game.gd" id="1_p1ry8"]
+[ext_resource type="Texture2D" uid="uid://cpb3mm5anodn3" path="res://sprites/cenario/background.png" id="2_xlg7c"]
 [ext_resource type="Texture2D" uid="uid://cfg56yftj0qfo" path="res://sprites/ItemPlaceholder.png" id="3_33cqm"]
-[ext_resource type="Script" uid="uid://biah3wie13iyi" path="res://scene/item.gd" id="3_xwcet"]
+[ext_resource type="Texture2D" uid="uid://b10sn3c6yr6od" path="res://sprites/cenario/sr processador.png" id="3_qpk70"]
+[ext_resource type="Texture2D" uid="uid://ctscte6xosmal" path="res://sprites/cenario/memoria.png" id="4_ym5sv"]
+[ext_resource type="Texture2D" uid="uid://bwuxscmxidwm2" path="res://sprites/cenario/hd externo.png" id="5_sng2h"]
+[ext_resource type="Texture2D" uid="uid://bsy3go3ywnv31" path="res://sprites/cenario/placas de video.png" id="6_5g16k"]
+[ext_resource type="Script" uid="uid://ddm7gmatdhybi" path="res://scene/armazenamento.gd" id="6_sng2h"]
+[ext_resource type="Texture2D" uid="uid://d1xocbgs6ny4j" path="res://sprites/cenario/saida de audio.png" id="7_81276"]
+[ext_resource type="Texture2D" uid="uid://k1f7iubaxkcm" path="res://sprites/cenario/fonte.png" id="8_ve786"]
+[ext_resource type="PackedScene" uid="uid://c2kkj3lqh4djx" path="res://scene/item.tscn" id="10_sng2h"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6adf"]
-size = Vector2(385, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
+size = Vector2(121, 113)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_h4t55"]
-radius = 15.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cd40g"]
+size = Vector2(281, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtvhe"]
+size = Vector2(12.000001, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ydnqi"]
+size = Vector2(81, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4e15o"]
+size = Vector2(22, 162)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7mgy"]
+size = Vector2(104, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
+size = Vector2(48, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ym5sv"]
+size = Vector2(506, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10eym"]
+size = Vector2(506, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sng2h"]
+size = Vector2(3, 267)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g16k"]
+size = Vector2(4, 267)
 
 [node name="main" type="Node" unique_id=300930797]
 script = ExtResource("1_p1ry8")
 
 [node name="Cenario" type="Node2D" parent="." unique_id=2014907252]
 
+[node name="Node2D" type="Node2D" parent="Cenario" unique_id=1249152233]
+position = Vector2(-126, 102)
+
+[node name="Fase" type="Node2D" parent="Cenario" unique_id=674859796]
+
+[node name="sprPlaca" type="Sprite2D" parent="Cenario/Fase" unique_id=1536333679]
+texture = ExtResource("2_xlg7c")
+
+[node name="Processador" type="Area2D" parent="Cenario/Fase" unique_id=831553460]
+
+[node name="sprProcessador" type="Sprite2D" parent="Cenario/Fase/Processador" unique_id=1715643127]
+texture = ExtResource("3_qpk70")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Fase/Processador" unique_id=893503946]
+position = Vector2(-161.5, -3.5)
+shape = SubResource("RectangleShape2D_8w0r3")
+
+[node name="Memoria" type="StaticBody2D" parent="Cenario/Fase" unique_id=2016321173]
+
+[node name="sprMemoria" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=1033824095]
+texture = ExtResource("4_ym5sv")
+
+[node name="RAM1" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=23990547]
+position = Vector2(-22.999998, -101)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_33cqm")
+
+[node name="RAM2" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=1102429578]
+position = Vector2(-62, -101)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_33cqm")
+
+[node name="RAM3" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=1470721622]
+position = Vector2(-100.9, -101)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_33cqm")
+
+[node name="RAM4" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=417646632]
+position = Vector2(-139.98, -101)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_33cqm")
+
+[node name="RAM5" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=803333354]
+position = Vector2(-179.5, -101)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_33cqm")
+
+[node name="RAM6" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=596585286]
+position = Vector2(-215.02, -101)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_33cqm")
+
+[node name="ColisaoRAM" type="CollisionShape2D" parent="Cenario/Fase/Memoria" unique_id=647789108]
+position = Vector2(-97.5, -101.5)
+shape = SubResource("RectangleShape2D_cd40g")
+
+[node name="Extração" type="Area2D" parent="Cenario/Fase/Memoria" unique_id=1863648180]
+
+[node name="ColisãoDeExtração" type="CollisionShape2D" parent="Cenario/Fase/Memoria/Extração" unique_id=1761971036]
+position = Vector2(42, -101)
+shape = SubResource("RectangleShape2D_jtvhe")
+
+[node name="Timer" type="Timer" parent="Cenario/Fase/Memoria/Extração" unique_id=227622356]
+
+[node name="Armazenamento" type="Area2D" parent="Cenario/Fase" unique_id=235881444]
+script = ExtResource("6_sng2h")
+
+[node name="sprArmazenamento" type="Sprite2D" parent="Cenario/Fase/Armazenamento" unique_id=381625863]
+texture = ExtResource("5_sng2h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Fase/Armazenamento" unique_id=1813914002]
+position = Vector2(-163.5, 90)
+shape = SubResource("RectangleShape2D_ydnqi")
+
+[node name="Timer" type="Timer" parent="Cenario/Fase/Armazenamento" unique_id=1966098413]
+wait_time = 0.2
+
+[node name="PCIes" type="StaticBody2D" parent="Cenario/Fase" unique_id=883959302]
+
+[node name="sprPCIes" type="Sprite2D" parent="Cenario/Fase/PCIes" unique_id=1446565810]
+texture = ExtResource("6_5g16k")
+
+[node name="ColiPCIe1" type="CollisionShape2D" parent="Cenario/Fase/PCIes" unique_id=1272727757]
+position = Vector2(98, 29)
+shape = SubResource("RectangleShape2D_4e15o")
+
+[node name="ColiPCIe2" type="CollisionShape2D" parent="Cenario/Fase/PCIes" unique_id=18213124]
+position = Vector2(130, 29)
+shape = SubResource("RectangleShape2D_4e15o")
+
+[node name="IO" type="StaticBody2D" parent="Cenario/Fase" unique_id=1346331496]
+
+[node name="sprIO" type="Sprite2D" parent="Cenario/Fase/IO" unique_id=779011993]
+texture = ExtResource("7_81276")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Fase/IO" unique_id=1982667309]
+position = Vector2(176, -108.5)
+shape = SubResource("RectangleShape2D_w7mgy")
+
+[node name="Fonte" type="StaticBody2D" parent="Cenario/Fase" unique_id=2094083040]
+
+[node name="sprFonte" type="Sprite2D" parent="Cenario/Fase/Fonte" unique_id=1152064448]
+texture = ExtResource("8_ve786")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Fase/Fonte" unique_id=1018261149]
+position = Vector2(217, 64)
+shape = SubResource("RectangleShape2D_h4t55")
+
+[node name="Parede1" type="StaticBody2D" parent="Cenario/Fase" unique_id=1816814849]
+position = Vector2(0, 138)
+
+[node name="ColisaoDaParede" type="CollisionShape2D" parent="Cenario/Fase/Parede1" unique_id=1328922981]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_ym5sv")
+
+[node name="Parede2" type="StaticBody2D" parent="Cenario/Fase" unique_id=509187402]
+position = Vector2(0, -134)
+
+[node name="ColisaoDaParede" type="CollisionShape2D" parent="Cenario/Fase/Parede2" unique_id=735266273]
+shape = SubResource("RectangleShape2D_10eym")
+
+[node name="Parede3" type="StaticBody2D" parent="Cenario/Fase" unique_id=398745085]
+position = Vector2(252, 0)
+
+[node name="ColisaoDaParede" type="CollisionShape2D" parent="Cenario/Fase/Parede3" unique_id=942599601]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_sng2h")
+
+[node name="Parede4" type="StaticBody2D" parent="Cenario/Fase" unique_id=701516939]
+position = Vector2(-251, 0)
+
+[node name="ColisaoDaParede" type="CollisionShape2D" parent="Cenario/Fase/Parede4" unique_id=1603171776]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_5g16k")
+
 [node name="player" parent="Cenario" unique_id=273996025 instance=ExtResource("1_5kiuu")]
-position = Vector2(45, 40)
 slide_on_ceiling = false
 
-[node name="Teste de colisão" type="StaticBody2D" parent="Cenario" unique_id=39053991]
-position = Vector2(41, 145)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Teste de colisão" unique_id=783603844]
-shape = SubResource("RectangleShape2D_c6adf")
-debug_color = Color(1.4439225e-06, 0.6336965, 0.441112, 0.41960785)
-metadata/_edit_lock_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Cenario/Teste de colisão" unique_id=2125411644]
-scale = Vector2(3, 0.13)
-texture = ExtResource("1_dbls1")
-metadata/_edit_lock_ = true
-
-[node name="Item" type="Area2D" parent="Cenario" unique_id=1735546729]
-position = Vector2(123, 95)
-script = ExtResource("3_xwcet")
-
-[node name="PlaceholderDoItem" type="Sprite2D" parent="Cenario/Item" unique_id=630221324]
-scale = Vector2(0.15625, 0.1484375)
-texture = ExtResource("3_33cqm")
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Item" unique_id=1961739095]
-shape = SubResource("CircleShape2D_h4t55")
-metadata/_edit_lock_ = true
-
-[node name="Item2" type="Area2D" parent="Cenario" unique_id=246165287]
-position = Vector2(119, -33)
-script = ExtResource("3_xwcet")
-
-[node name="PlaceholderDoItem" type="Sprite2D" parent="Cenario/Item2" unique_id=329602983]
-scale = Vector2(0.15625, 0.1484375)
-texture = ExtResource("3_33cqm")
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Item2" unique_id=1258484865]
-shape = SubResource("CircleShape2D_h4t55")
-metadata/_edit_lock_ = true
-
-[node name="Item3" type="Area2D" parent="Cenario" unique_id=471931176]
-position = Vector2(-58, -41)
-script = ExtResource("3_xwcet")
-
-[node name="PlaceholderDoItem" type="Sprite2D" parent="Cenario/Item3" unique_id=92557179]
-scale = Vector2(0.15625, 0.1484375)
-texture = ExtResource("3_33cqm")
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Item3" unique_id=479725137]
-shape = SubResource("CircleShape2D_h4t55")
-metadata/_edit_lock_ = true
+[node name="RawDATA" parent="Cenario" unique_id=77739561 instance=ExtResource("10_sng2h")]
+position = Vector2(-15, -42)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1488772564]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1003355352]
 offset_right = 54.0
 offset_bottom = 23.0
-text = "RAM: 0"
+text = "RawData: 0
+ProcData: 0"
 
-[connection signal="body_entered" from="Cenario/Item" to="Cenario/Item" method="_ColidindoCom"]
-[connection signal="body_entered" from="Cenario/Item2" to="Cenario/Item2" method="_ColidindoCom"]
-[connection signal="body_entered" from="Cenario/Item3" to="Cenario/Item3" method="_ColidindoCom"]
+[connection signal="timeout" from="Cenario/Fase/Memoria/Extração/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Cenario/Fase/Armazenamento/Timer" to="Cenario/Fase/Armazenamento" method="_on_timer_timeout"]
+[connection signal="area_entered" from="Cenario/player/AreaDeDetecção" to="." method="_areaqueentrou"]
+[connection signal="area_exited" from="Cenario/player/AreaDeDetecção" to="." method="_areasaiu"]
+
+[editable path="Cenario/player"]

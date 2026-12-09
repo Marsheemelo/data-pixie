@@ -2,7 +2,7 @@ extends CharacterBody2D
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 
-@export var SPEED = 100.0
+@export var SPEED = 170.0
 
 func get_input():
 	var direction := Input.get_vector("left", "right", "up", "down")

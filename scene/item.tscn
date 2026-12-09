@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c2kkj3lqh4djx"]
+
+[ext_resource type="Script" uid="uid://biah3wie13iyi" path="res://scene/item.gd" id="1_akoh1"]
+[ext_resource type="Texture2D" uid="uid://cfg56yftj0qfo" path="res://sprites/ItemPlaceholder.png" id="2_vng7q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h4t55"]
+
+[node name="Item" type="Area2D" unique_id=2135312221]
+script = ExtResource("1_akoh1")
+
+[node name="PlaceholderDoItem" type="Sprite2D" parent="." unique_id=2110802468]
+scale = Vector2(0.15625, 0.1484375)
+texture = ExtResource("2_vng7q")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1800641783]
+shape = SubResource("CircleShape2D_h4t55")
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="." to="." method="_ColidindoCom"]
