@@ -91,7 +91,7 @@ func _on_timer_task_timeout() -> void:
 	global.vidas -= 1
 	if global.vidas <= 0:
 		# o global não reinicia sozinho com a cena, então zeramos aqui
-		global.RAM = 0
+		global.rawDATA = 0
 		global.vidas = 3
 		get_tree().reload_current_scene()
 	else:

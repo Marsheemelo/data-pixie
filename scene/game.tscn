@@ -8,13 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://ctscte6xosmal" path="res://sprites/cenario/memoria.png" id="4_ym5sv"]
 [ext_resource type="Texture2D" uid="uid://bwuxscmxidwm2" path="res://sprites/cenario/hd externo.png" id="5_sng2h"]
 [ext_resource type="Texture2D" uid="uid://bsy3go3ywnv31" path="res://sprites/cenario/placas de video.png" id="6_5g16k"]
+[ext_resource type="AudioStream" uid="uid://bj4pjc7dbwgcm" path="res://audio/soundtrack.ogg" id="6_qpk70"]
 [ext_resource type="Script" uid="uid://ddm7gmatdhybi" path="res://scene/armazenamento.gd" id="6_sng2h"]
 [ext_resource type="Texture2D" uid="uid://d1xocbgs6ny4j" path="res://sprites/cenario/saida de audio.png" id="7_81276"]
+[ext_resource type="AudioStream" uid="uid://dlly5g3a0p1u2" path="res://audio/alertsound.mp3" id="7_ll5lq"]
 [ext_resource type="Texture2D" uid="uid://k1f7iubaxkcm" path="res://sprites/cenario/fonte.png" id="8_ve786"]
 [ext_resource type="PackedScene" uid="uid://c2kkj3lqh4djx" path="res://scene/item.tscn" id="10_sng2h"]
-[ext_resource type="Script" uid="uid://biah3wie13iyi" path="res://scene/item.gd" id="3_xwcet"]
-[ext_resource type="AudioStream" uid="uid://bj4pjc7dbwgcm" path="res://audio/soundtrack.ogg" id="6_qpk70"]
-[ext_resource type="AudioStream" uid="uid://dlly5g3a0p1u2" path="res://audio/alertsound.mp3" id="7_ll5lq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
 size = Vector2(121, 113)
@@ -201,19 +200,14 @@ position = Vector2(-15, -42)
 offset_right = 54.0
 offset_bottom = 23.0
 text = "RawData: 0
-ProcData: 0"
+ProcData: 0
+Vidas: 0"
 
-[connection signal="timeout" from="Cenario/Fase/Memoria/Extração/Timer" to="." method="_on_timer_timeout"]
-[connection signal="timeout" from="Cenario/Fase/Armazenamento/Timer" to="Cenario/Fase/Armazenamento" method="_on_timer_timeout"]
-[connection signal="area_entered" from="Cenario/player/AreaDeDetecção" to="." method="_areaqueentrou"]
-[connection signal="area_exited" from="Cenario/player/AreaDeDetecção" to="." method="_areasaiu"]
-
-[editable path="Cenario/player"]
 [node name="barraTempo" type="ProgressBar" parent="CanvasLayer" unique_id=1665031940]
-offset_left = 15.0
-offset_top = 30.0
-offset_right = 135.0
-offset_bottom = 50.0
+offset_left = 7.0
+offset_top = 75.0
+offset_right = 127.0
+offset_bottom = 95.0
 value = 100.0
 show_percentage = false
 
@@ -225,3 +219,11 @@ autoplay = true
 
 [node name="alertSound" type="AudioStreamPlayer" parent="." unique_id=133919323]
 stream = ExtResource("7_ll5lq")
+volume_db = -15.0
+
+[connection signal="timeout" from="Cenario/Fase/Memoria/Extração/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Cenario/Fase/Armazenamento/Timer" to="Cenario/Fase/Armazenamento" method="_on_timer_timeout"]
+[connection signal="area_entered" from="Cenario/player/AreaDeDetecção" to="." method="_areaqueentrou"]
+[connection signal="area_exited" from="Cenario/player/AreaDeDetecção" to="." method="_areasaiu"]
+
+[editable path="Cenario/player"]
