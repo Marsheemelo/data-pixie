@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://dbwpib4pn4nc7" path="res://scene/game.gd" id="1_p1ry8"]
 [ext_resource type="Texture2D" uid="uid://cfg56yftj0qfo" path="res://sprites/ItemPlaceholder.png" id="3_33cqm"]
 [ext_resource type="Script" uid="uid://biah3wie13iyi" path="res://scene/item.gd" id="3_xwcet"]
+[ext_resource type="AudioStream" uid="uid://bj4pjc7dbwgcm" path="res://audio/soundtrack.ogg" id="6_qpk70"]
+[ext_resource type="AudioStream" uid="uid://dlly5g3a0p1u2" path="res://audio/alertsound.mp3" id="7_ll5lq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6adf"]
 size = Vector2(385, 16)
@@ -89,6 +91,13 @@ value = 100.0
 show_percentage = false
 
 [node name="TimerTask" type="Timer" parent="." unique_id=914042452]
+
+[node name="soundtrack" type="AudioStreamPlayer" parent="." unique_id=1502055814]
+stream = ExtResource("6_qpk70")
+autoplay = true
+
+[node name="alertSound" type="AudioStreamPlayer" parent="." unique_id=133919323]
+stream = ExtResource("7_ll5lq")
 
 [connection signal="body_entered" from="Cenario/Item" to="Cenario/Item" method="_ColidindoCom"]
 [connection signal="body_entered" from="Cenario/Item2" to="Cenario/Item2" method="_ColidindoCom"]
