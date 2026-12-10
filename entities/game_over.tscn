@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b67eguff4w8ym" path="res://entities/game_over.gd" id="1_kr5fx"]
 [ext_resource type="Texture2D" uid="uid://dn7cwpfxqbva6" path="res://cenario/botao_sair.png" id="2_kr5fx"]
 [ext_resource type="Texture2D" uid="uid://bvbd8jmmgdkmp" path="res://cenario/botao_tryagain.png" id="3_qwxr1"]
+[ext_resource type="AudioStream" uid="uid://xgsod55kojlp" path="res://audio/somDerrota.mp3" id="5_qwxr1"]
 
 [node name="gameOver" type="Control" unique_id=587981966]
 layout_mode = 3
@@ -37,3 +38,7 @@ offset_bottom = 153.91304
 texture_normal = ExtResource("3_qwxr1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=211285345]
+
+[node name="somDerrota" type="AudioStreamPlayer" parent="." unique_id=1783019153]
+stream = ExtResource("5_qwxr1")
+autoplay = true
