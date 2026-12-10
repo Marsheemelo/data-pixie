@@ -8,15 +8,146 @@
 [ext_resource type="Texture2D" uid="uid://ctscte6xosmal" path="res://sprites/cenario/memoria.png" id="4_ym5sv"]
 [ext_resource type="Texture2D" uid="uid://bwuxscmxidwm2" path="res://sprites/cenario/hd externo.png" id="5_sng2h"]
 [ext_resource type="Texture2D" uid="uid://bsy3go3ywnv31" path="res://sprites/cenario/placas de video.png" id="6_5g16k"]
+[ext_resource type="Texture2D" uid="uid://dfyiqmj5a5vj0" path="res://sprites/data/raw data sprsheet.png" id="6_i6gbm"]
 [ext_resource type="AudioStream" uid="uid://bj4pjc7dbwgcm" path="res://audio/soundtrack.ogg" id="6_qpk70"]
 [ext_resource type="Script" uid="uid://ddm7gmatdhybi" path="res://scene/armazenamento.gd" id="6_sng2h"]
 [ext_resource type="Texture2D" uid="uid://d1xocbgs6ny4j" path="res://sprites/cenario/saida de audio.png" id="7_81276"]
 [ext_resource type="AudioStream" uid="uid://dlly5g3a0p1u2" path="res://audio/alertsound.mp3" id="7_ll5lq"]
+[ext_resource type="Texture2D" uid="uid://cwculeox8uxbu" path="res://sprites/data/proc data sprsheet.png" id="7_ux4dc"]
 [ext_resource type="Texture2D" uid="uid://k1f7iubaxkcm" path="res://sprites/cenario/fonte.png" id="8_ve786"]
 [ext_resource type="PackedScene" uid="uid://c2kkj3lqh4djx" path="res://scene/item.tscn" id="10_sng2h"]
+[ext_resource type="FontFile" uid="uid://bo4lvpirvd1c1" path="res://fontes/Audiowide-Regular.ttf" id="13_ve786"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
 size = Vector2(121, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrd6n"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhlss"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ww6yf"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1it6f"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pp3pk"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8t8i"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_355h4"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca6q5"]
+atlas = ExtResource("6_i6gbm")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uwbbc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yerfe"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abp7u"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he4o3"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yk3to"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0halo"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8p2gu"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv4hp"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jy4g"]
+atlas = ExtResource("7_ux4dc")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vl7c8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yerfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abp7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he4o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yk3to")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0halo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8p2gu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv4hp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jy4g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cd40g"]
 size = Vector2(281, 45)
@@ -105,6 +236,21 @@ position = Vector2(-215.02, -101)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_33cqm")
 
+[node name="rawdata" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=1848193344]
+position = Vector2(-44.500004, -54.749996)
+scale = Vector2(0.29000005, 0.27499992)
+sprite_frames = SubResource("SpriteFrames_uwbbc")
+animation = &"idle"
+frame = 2
+frame_progress = 0.699557
+
+[node name="procdata" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=1043446410]
+position = Vector2(-73, -55)
+scale = Vector2(0.31, 0.29)
+sprite_frames = SubResource("SpriteFrames_vl7c8")
+frame = 1
+frame_progress = 0.026415434
+
 [node name="ColisaoRAM" type="CollisionShape2D" parent="Cenario/Fase/Memoria" unique_id=647789108]
 position = Vector2(-97.5, -101.5)
 shape = SubResource("RectangleShape2D_cd40g")
@@ -191,23 +337,30 @@ shape = SubResource("RectangleShape2D_5g16k")
 [node name="player" parent="Cenario" unique_id=273996025 instance=ExtResource("1_5kiuu")]
 slide_on_ceiling = false
 
+[node name="AnimatedSprite2D" parent="Cenario/player" index="1" unique_id=1746522922]
+animation = &"idle"
+frame_progress = 0.0
+
 [node name="RawDATA" parent="Cenario" unique_id=77739561 instance=ExtResource("10_sng2h")]
 position = Vector2(-15, -42)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1488772564]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1003355352]
-offset_right = 54.0
-offset_bottom = 23.0
+offset_left = 8.0
+offset_right = 171.0
+offset_bottom = 99.0
+theme_override_fonts/font = ExtResource("13_ve786")
+theme_override_font_sizes/font_size = 24
 text = "RawData: 0
 ProcData: 0
 Vidas: 0"
 
 [node name="barraTempo" type="ProgressBar" parent="CanvasLayer" unique_id=1665031940]
-offset_left = 7.0
-offset_top = 75.0
-offset_right = 127.0
-offset_bottom = 95.0
+offset_left = 5.0
+offset_top = 108.0
+offset_right = 204.0
+offset_bottom = 127.0
 value = 100.0
 show_percentage = false
 

@@ -18,8 +18,8 @@ script = ExtResource("1_kr5fx")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=47539147]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1897931523]
-position = Vector2(29.000013, 24.000008)
-scale = Vector2(1.2407408, 1.3416666)
+position = Vector2(-2.9999561, -5.0000324)
+scale = Vector2(1.4814814, 1.6533333)
 texture = ExtResource("1_jh3t0")
 
 [node name="sair" type="TextureButton" parent="Sprite2D" unique_id=968183377]
