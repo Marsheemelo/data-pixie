@@ -1,16 +1,82 @@
 [gd_scene format=3 uid="uid://c2kkj3lqh4djx"]
 
 [ext_resource type="Script" uid="uid://biah3wie13iyi" path="res://scene/item.gd" id="1_akoh1"]
-[ext_resource type="Texture2D" uid="uid://cfg56yftj0qfo" path="res://sprites/ItemPlaceholder.png" id="2_vng7q"]
+[ext_resource type="Texture2D" uid="uid://dfyiqmj5a5vj0" path="res://sprites/data/raw data sprsheet.png" id="2_akoh1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrd6n"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhlss"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ww6yf"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1it6f"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pp3pk"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8t8i"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_355h4"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca6q5"]
+atlas = ExtResource("2_akoh1")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w0r3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h4t55"]
 
 [node name="Item" type="Area2D" unique_id=2135312221]
 script = ExtResource("1_akoh1")
 
-[node name="PlaceholderDoItem" type="Sprite2D" parent="." unique_id=2110802468]
+[node name="PlaceholderDoItem" type="AnimatedSprite2D" parent="." unique_id=1620794511]
 scale = Vector2(0.15625, 0.1484375)
-texture = ExtResource("2_vng7q")
+sprite_frames = SubResource("SpriteFrames_8w0r3")
+animation = &"idle"
+autoplay = "idle"
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1800641783]

@@ -1,10 +1,13 @@
 extends Node
 
+# Dados da RAM
 @onready var refItems = [$Cenario/Fase/Memoria/RAM6,$Cenario/Fase/Memoria/RAM5,$Cenario/Fase/Memoria/RAM4,$Cenario/Fase/Memoria/RAM3,$Cenario/Fase/Memoria/RAM2,$Cenario/Fase/Memoria/RAM1]
 var visibilidadeRAM = [false,false,false,false,false,false]
 var estadoRAM = "Enchendo"
-@export var tempo_da_task := 10.0
-const alert_time := 3.0
+# Dados da barra de tempo
+@export var tempo_da_task := 15.0
+const alert_time := 5.0
+var temItemNaMao
 
 @onready var barra: ProgressBar = $CanvasLayer/barraTempo
 @onready var timer: Timer = $TimerTask
@@ -19,19 +22,20 @@ func _ready() -> void:
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_task_timeout)
 	global.item_coletado.connect(_on_item_coletado)
-	nova_task()
 
 
 func nova_task() -> void:
-	timer.start(tempo_da_task)
+	global.partida += 1
 	alerta_tocando = false
 	alerta.stop()
 	musica.pitch_scale = 1.0
-	
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$CanvasLayer/Label.text = "RawData: " + str(global.rawDATA) + "\nProcData: " + str(global.procDATA) + "\nVidas: " + str(global.vidas)
-	 
+	label.text = "Partida: " + str(global.partida) + "\nRawData: " + str(global.rawDATA) + "\nProcData: " + str(global.procDATA) + "\nVidas: " + str(global.vidas)
+	temItemNaMao = (global.procDATA + global.rawDATA) != 0 
+	print(temItemNaMao)
+	
 	for ram in range(len(visibilidadeRAM)):
 		refItems[ram].visible = visibilidadeRAM[ram]
 	barra.value = timer.time_left / timer.wait_time * 100.0
@@ -39,6 +43,14 @@ func _process(delta: float) -> void:
 		alerta_tocando = true
 		alerta.play()
 		musica.pitch_scale = 1.15
+	
+	if temItemNaMao:
+		timer.start()
+	else:
+		timer.stop()
+		alerta_tocando = false
+		alerta.stop()
+		musica.pitch_scale = 1.0
 
 func _areaqueentrou(area: Area2D) -> void:
 	if area.name == "Extração":

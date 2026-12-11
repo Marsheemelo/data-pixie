@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bxndf34n7q864" path="res://entities/player.tscn" id="1_5kiuu"]
 [ext_resource type="Script" uid="uid://dbwpib4pn4nc7" path="res://scene/game.gd" id="1_p1ry8"]
 [ext_resource type="Texture2D" uid="uid://cpb3mm5anodn3" path="res://sprites/cenario/background.png" id="2_xlg7c"]
-[ext_resource type="Texture2D" uid="uid://cfg56yftj0qfo" path="res://sprites/ItemPlaceholder.png" id="3_33cqm"]
 [ext_resource type="Texture2D" uid="uid://b10sn3c6yr6od" path="res://sprites/cenario/sr processador.png" id="3_qpk70"]
 [ext_resource type="Texture2D" uid="uid://ctscte6xosmal" path="res://sprites/cenario/memoria.png" id="4_ym5sv"]
 [ext_resource type="Texture2D" uid="uid://bwuxscmxidwm2" path="res://sprites/cenario/hd externo.png" id="5_sng2h"]
@@ -52,6 +51,203 @@ region = Rect2(600, 0, 100, 100)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ca6q5"]
 atlas = ExtResource("6_i6gbm")
 region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8w0r3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h4t55"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w7mgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4e15o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ydnqi"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cd40g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrd6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1it6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp3pk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8t8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_355h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca6q5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uwbbc"]
 animations = [{
@@ -206,38 +402,51 @@ shape = SubResource("RectangleShape2D_8w0r3")
 [node name="sprMemoria" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=1033824095]
 texture = ExtResource("4_ym5sv")
 
-[node name="RAM1" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=23990547]
+[node name="RAM1" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=1140518519]
 position = Vector2(-22.999998, -101)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_33cqm")
+sprite_frames = SubResource("SpriteFrames_8w0r3")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.951967
 
-[node name="RAM2" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=1102429578]
+[node name="RAM2" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=676755990]
 position = Vector2(-62, -101)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_33cqm")
+sprite_frames = SubResource("SpriteFrames_h4t55")
+animation = &"idle"
+autoplay = "idle"
 
-[node name="RAM3" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=1470721622]
+[node name="RAM3" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=1751800297]
 position = Vector2(-100.9, -101)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_33cqm")
+sprite_frames = SubResource("SpriteFrames_w7mgy")
+animation = &"idle"
+autoplay = "idle"
 
-[node name="RAM4" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=417646632]
+[node name="RAM4" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=277374947]
 position = Vector2(-139.98, -101)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_33cqm")
+sprite_frames = SubResource("SpriteFrames_4e15o")
+animation = &"idle"
+autoplay = "idle"
 
-[node name="RAM5" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=803333354]
+[node name="RAM5" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=442393618]
 position = Vector2(-179.5, -101)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_33cqm")
+sprite_frames = SubResource("SpriteFrames_ydnqi")
+animation = &"idle"
+autoplay = "idle"
 
-[node name="RAM6" type="Sprite2D" parent="Cenario/Fase/Memoria" unique_id=596585286]
+[node name="RAM6" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=1095702475]
 position = Vector2(-215.02, -101)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_33cqm")
+sprite_frames = SubResource("SpriteFrames_cd40g")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="rawdata" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=1848193344]
-position = Vector2(-44.500004, -54.749996)
+position = Vector2(-33, -167)
 scale = Vector2(0.29000005, 0.27499992)
 sprite_frames = SubResource("SpriteFrames_uwbbc")
 animation = &"idle"
@@ -245,7 +454,7 @@ frame = 2
 frame_progress = 0.699557
 
 [node name="procdata" type="AnimatedSprite2D" parent="Cenario/Fase/Memoria" unique_id=1043446410]
-position = Vector2(-73, -55)
+position = Vector2(-68, -165)
 scale = Vector2(0.31, 0.29)
 sprite_frames = SubResource("SpriteFrames_vl7c8")
 frame = 1
