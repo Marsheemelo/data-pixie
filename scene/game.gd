@@ -5,8 +5,8 @@ extends Node
 var visibilidadeRAM = [false,false,false,false,false,false]
 var estadoRAM = "Enchendo"
 # Dados da barra de tempo
-@export var tempo_da_task := 15.0
-const alert_time := 5.0
+@export var tempo_da_task := 12.0
+const alert_time := 4.0
 var temItemNaMao
 
 @onready var barra: ProgressBar = $CanvasLayer/barraTempo
@@ -55,7 +55,13 @@ func _process(delta: float) -> void:
 func _areaqueentrou(area: Area2D) -> void:
 	if area.name == "Extração":
 		$"Cenario/Fase/Memoria/Extração/Timer".start()
-
+	elif area.name == "Processador":
+		if global.rawDATA > 0:
+			$Cenario/Fase/Processador.PegarDataDoPlayer()
+		else:
+			$Cenario/Fase/Processador/sprProcessador.play("idle")
+	elif area.name == "Armazenamento":
+		$Cenario/Fase/Armazenamento.PegarDadosProc()
 
 func _on_timer_timeout() -> void:
 	if estadoRAM == "Enchendo":
@@ -96,19 +102,19 @@ func _on_timer_timeout() -> void:
 func _areasaiu(area: Area2D) -> void:
 	if area.name == "Extração":
 		$"Cenario/Fase/Memoria/Extração/Timer".stop()
-	
+	elif area.name == "Processador":
+		$Cenario/Fase/Processador/TimerPegar.stop()
+
 func _on_item_coletado() -> void:
 	reiniciarBarra()
 
 func _on_timer_task_timeout() -> void:
 	global.vidas -= 1
 	if global.vidas <= 0:
-		# o global não reinicia sozinho com a cena, então zeramos aqui
 		gameOver()
 	else:
 		reiniciarBarra()
 		nova_task()
-
 
 func nova_task() -> void:
 	global.partida += 1
@@ -119,16 +125,20 @@ func nova_task() -> void:
 	alerta_tocando = false
 	alerta.stop()
 	musica.pitch_scale = 1.0
+	$Cenario/Fase/Armazenamento.numeroDeData = randi_range(1,10)
+	$Cenario/Fase/Armazenamento.dataProcessadaGuardada = 0
 	$Cenario/Fase/Armazenamento.CriarDados()
+	$Cenario/Fase/Processador.dataSendoProcessada = 0
+	$Cenario/Fase/Processador/TimerCuspir.stop()
 	for child in $Cenario/Itens.get_children():
 		child.queue_free()
-
+	for child in $Cenario/Fase/Processador/procData.get_children():
+		child.queue_free()
 
 func reiniciarBarra() -> void:
 	timer.stop()
-	print("Timer parou ao reiniciar a barra")
 	timer.start()
-	print("Timer começou ao reiniciar a barra")
+	print("Timer reiniciou")
 	alerta_tocando = false
 	alerta.stop()
 	musica.pitch_scale = 1.0

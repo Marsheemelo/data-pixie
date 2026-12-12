@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b10sn3c6yr6od"
-path="res://.godot/imported/sr processador.png-68323c6f94154c79e06e7ba9ac812b39.ctex"
+uid="uid://c51cendw333r1"
+path="res://.godot/imported/sr processador mastigando sprsheet.png-803238ff4c0a24581e66d8c40aac13fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/cenario/sr processador.png"
-dest_files=["res://.godot/imported/sr processador.png-68323c6f94154c79e06e7ba9ac812b39.ctex"]
+source_file="res://sprites/cenario/processador/sr processador mastigando sprsheet.png"
+dest_files=["res://.godot/imported/sr processador mastigando sprsheet.png-803238ff4c0a24581e66d8c40aac13fe.ctex"]
 
 [params]
 
