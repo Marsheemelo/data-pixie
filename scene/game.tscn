@@ -377,7 +377,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8bryy")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"certo",
 "speed": 10.0
 }, {
@@ -483,7 +483,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wdv8u")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"errado",
 "speed": 10.0
 }, {
@@ -917,7 +917,7 @@ animations = [{
 size = Vector2(281, 45)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtvhe"]
-size = Vector2(12.000001, 38)
+size = Vector2(24, 51)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ydnqi"]
 size = Vector2(81, 30)
@@ -1069,10 +1069,11 @@ shape = SubResource("RectangleShape2D_cd40g")
 [node name="Extração" type="Area2D" parent="Cenario/Fase/Memoria" unique_id=1863648180]
 
 [node name="ColisãoDeExtração" type="CollisionShape2D" parent="Cenario/Fase/Memoria/Extração" unique_id=1761971036]
-position = Vector2(42, -101)
+position = Vector2(38, -101.5)
 shape = SubResource("RectangleShape2D_jtvhe")
 
 [node name="Timer" type="Timer" parent="Cenario/Fase/Memoria/Extração" unique_id=227622356]
+wait_time = 0.513
 
 [node name="IndicadorRam" type="Node2D" parent="Cenario/Fase/Memoria" unique_id=175822333]
 
