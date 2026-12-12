@@ -7,11 +7,11 @@ const spawnRangeFinal = Vector2(-126.0, 102.0)
 
 func InstanciarData():
 	var rawData = rawDataCache.instantiate()
-	var cenario = get_parent().get_parent()
+	var nodeItens = get_parent().get_parent().get_node("Itens")
 	
 	rawData.position = Vector2(randf_range(-201.0,-126.0),randf_range(78.0,102.0))
 	
-	cenario.add_child(rawData)
+	nodeItens.add_child(rawData)
 
 func CriarDados():
 	numeroDeData = randi_range(1,10)

@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://bj4pjc7dbwgcm" path="res://audio/soundtrack.ogg" id="6_qpk70"]
 [ext_resource type="Script" uid="uid://ddm7gmatdhybi" path="res://scene/armazenamento.gd" id="6_sng2h"]
 [ext_resource type="Texture2D" uid="uid://d1xocbgs6ny4j" path="res://sprites/cenario/saida de audio.png" id="7_81276"]
+[ext_resource type="Texture2D" uid="uid://f3p7hv4ccqrp" path="res://sprites/SetaAmarela.png" id="7_i6gbm"]
 [ext_resource type="AudioStream" uid="uid://dlly5g3a0p1u2" path="res://audio/alertsound.mp3" id="7_ll5lq"]
 [ext_resource type="Texture2D" uid="uid://cwculeox8uxbu" path="res://sprites/data/proc data sprsheet.png" id="7_ux4dc"]
 [ext_resource type="Texture2D" uid="uid://k1f7iubaxkcm" path="res://sprites/cenario/fonte.png" id="8_ve786"]
@@ -375,13 +376,30 @@ size = Vector2(3, 267)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5g16k"]
 size = Vector2(4, 267)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6gbm"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.33333334, 0.5294118, 0.6784314, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0lu6w"]
+bg_color = Color(1, 1, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.56078434, 0, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+
 [node name="main" type="Node" unique_id=300930797]
 script = ExtResource("1_p1ry8")
 
 [node name="Cenario" type="Node2D" parent="." unique_id=2014907252]
-
-[node name="Node2D" type="Node2D" parent="Cenario" unique_id=1249152233]
-position = Vector2(-126, 102)
 
 [node name="Fase" type="Node2D" parent="Cenario" unique_id=674859796]
 
@@ -472,6 +490,21 @@ shape = SubResource("RectangleShape2D_jtvhe")
 
 [node name="Timer" type="Timer" parent="Cenario/Fase/Memoria/Extração" unique_id=227622356]
 
+[node name="IndicadorRam" type="Node2D" parent="Cenario/Fase/Memoria" unique_id=175822333]
+
+[node name="Preto" type="ColorRect" parent="Cenario/Fase/Memoria/IndicadorRam" unique_id=113954588]
+offset_left = 44.0
+offset_top = -115.0
+offset_right = 73.0
+offset_bottom = -86.0
+color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Fase/Memoria/IndicadorRam" unique_id=2013528331]
+position = Vector2(58.005, -100.665)
+rotation = 3.1415927
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("7_i6gbm")
+
 [node name="Armazenamento" type="Area2D" parent="Cenario/Fase" unique_id=235881444]
 script = ExtResource("6_sng2h")
 
@@ -553,6 +586,8 @@ frame_progress = 0.0
 [node name="RawDATA" parent="Cenario" unique_id=77739561 instance=ExtResource("10_sng2h")]
 position = Vector2(-15, -42)
 
+[node name="Itens" type="Node2D" parent="Cenario" unique_id=1249152233]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1488772564]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1003355352]
@@ -561,19 +596,23 @@ offset_right = 171.0
 offset_bottom = 99.0
 theme_override_fonts/font = ExtResource("13_ve786")
 theme_override_font_sizes/font_size = 24
-text = "RawData: 0
+text = "Partida: 1
+RawData: 0
 ProcData: 0
-Vidas: 0"
+Vidas: 3"
 
 [node name="barraTempo" type="ProgressBar" parent="CanvasLayer" unique_id=1665031940]
 offset_left = 5.0
-offset_top = 108.0
+offset_top = 134.0
 offset_right = 204.0
-offset_bottom = 127.0
+offset_bottom = 153.0
+theme_override_styles/background = SubResource("StyleBoxFlat_i6gbm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0lu6w")
 value = 100.0
 show_percentage = false
 
 [node name="TimerTask" type="Timer" parent="." unique_id=914042452]
+wait_time = 15.0
 
 [node name="soundtrack" type="AudioStreamPlayer" parent="." unique_id=1502055814]
 stream = ExtResource("6_qpk70")

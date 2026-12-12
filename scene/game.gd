@@ -17,40 +17,40 @@ var temItemNaMao
 
 var alerta_tocando := false
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_task_timeout)
 	global.item_coletado.connect(_on_item_coletado)
 
-
-func nova_task() -> void:
-	global.partida += 1
-	alerta_tocando = false
-	alerta.stop()
-	musica.pitch_scale = 1.0
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	label.text = "Partida: " + str(global.partida) + "\nRawData: " + str(global.rawDATA) + "\nProcData: " + str(global.procDATA) + "\nVidas: " + str(global.vidas)
 	temItemNaMao = (global.procDATA + global.rawDATA) != 0 
-	print(temItemNaMao)
+	
+	# Debug area
+	#print(barra.value)
+	#print(timer.time_left)
 	
 	for ram in range(len(visibilidadeRAM)):
 		refItems[ram].visible = visibilidadeRAM[ram]
-	barra.value = timer.time_left / timer.wait_time * 100.0
+	
+	barra.value = (timer.time_left / tempo_da_task) * 100
 	if not timer.is_stopped() and timer.time_left <= alert_time and not alerta_tocando:
 		alerta_tocando = true
 		alerta.play()
 		musica.pitch_scale = 1.15
 	
 	if temItemNaMao:
-		timer.start()
+		if timer.is_stopped():
+			timer.start()
+			print("Timer começou")
 	else:
-		timer.stop()
-		alerta_tocando = false
-		alerta.stop()
-		musica.pitch_scale = 1.0
+		if not timer.is_stopped():
+			print("Está sem item na mão")
+			timer.stop()
+			print("Timer parou")
+			alerta_tocando = false
+			alerta.stop()
+			musica.pitch_scale = 1.0
 
 func _areaqueentrou(area: Area2D) -> void:
 	if area.name == "Extração":
@@ -62,6 +62,7 @@ func _on_timer_timeout() -> void:
 		if visibilidadeRAM.count(false) != 0:
 			if global.rawDATA != 0:
 				global.rawDATA -= 1
+				reiniciarBarra()
 				visibilidadeRAM.reverse()
 				var ramNaOrdem = visibilidadeRAM
 				for item in ramNaOrdem:
@@ -80,6 +81,7 @@ func _on_timer_timeout() -> void:
 	else:
 		if visibilidadeRAM.count(true) != 0:
 			global.rawDATA += 1
+			reiniciarBarra()
 			var ramNaOrdem = visibilidadeRAM
 			for item in ramNaOrdem:
 				if item == true:
@@ -96,8 +98,7 @@ func _areasaiu(area: Area2D) -> void:
 		$"Cenario/Fase/Memoria/Extração/Timer".stop()
 	
 func _on_item_coletado() -> void:
-	# por enquanto, coletar um item conta como "entrega feita"
-	nova_task()
+	reiniciarBarra()
 
 func _on_timer_task_timeout() -> void:
 	global.vidas -= 1
@@ -105,7 +106,32 @@ func _on_timer_task_timeout() -> void:
 		# o global não reinicia sozinho com a cena, então zeramos aqui
 		gameOver()
 	else:
+		reiniciarBarra()
 		nova_task()
+
+
+func nova_task() -> void:
+	global.partida += 1
+	global.rawDATA = 0
+	global.procDATA = 0
+	visibilidadeRAM = [false,false,false,false,false,false]
+	estadoRAM = "Enchendo"
+	alerta_tocando = false
+	alerta.stop()
+	musica.pitch_scale = 1.0
+	$Cenario/Fase/Armazenamento.CriarDados()
+	for child in $Cenario/Itens.get_children():
+		child.queue_free()
+
+
+func reiniciarBarra() -> void:
+	timer.stop()
+	print("Timer parou ao reiniciar a barra")
+	timer.start()
+	print("Timer começou ao reiniciar a barra")
+	alerta_tocando = false
+	alerta.stop()
+	musica.pitch_scale = 1.0
 
 func gameOver() -> void:
 	get_tree().change_scene_to_file("res://entities/game_over.tscn")
